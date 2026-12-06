@@ -69,14 +69,20 @@ def pi(n):
 
 
 def main():
-    names = os.listdir('/input')
+    # The grader mounts the case at /input and expects the answer at
+    # /output; the process driver (grade-local) passes the same mounts
+    # as MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR instead, so read the
+    # variables with the container paths as fallback.
+    input_dir = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
+    output_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+    names = os.listdir(input_dir)
     name = names[0]
-    with open(os.path.join('/input', name), 'r') as f:
+    with open(os.path.join(input_dir, name), 'r') as f:
         n = int(f.read().strip())
     ans = pi(n)
-    os.makedirs('/output', exist_ok=True)
+    os.makedirs(output_dir, exist_ok=True)
     out_name = name[:-3] + '.out' if name.endswith('.in') else name + '.out'
-    with open(os.path.join('/output', out_name), 'w') as f:
+    with open(os.path.join(output_dir, out_name), 'w') as f:
         f.write(str(ans) + '\n')
 
 
